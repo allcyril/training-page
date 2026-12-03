@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Garmin Official Sync 的資料範圍、用途、保存、刪除及撤銷授權說明。">
+<title>隱私權政策｜Garmin Official Sync</title>
+<style>:root{color-scheme:light;--ink:#142a34;--text:#304651;--accent:#075b54;--line:#d1e1de;--paper:#fff;--bg:#eff7f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.75 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}main,footer{max-width:48rem;margin:auto;padding:0 1.25rem}main{padding-top:clamp(2rem,7vw,4.5rem)}header{border-top:4px solid var(--accent);padding:1.4rem 0 1.45rem}.label{font-size:.875rem;font-weight:750;letter-spacing:.08em;color:var(--accent);margin:0}h1,h2{color:var(--ink);line-height:1.25}h1{font-size:clamp(2rem,7vw,3.3rem);letter-spacing:-.035em;margin:.5rem 0 .9rem}h2{font-size:1.23rem;margin:0 0 .45rem}p{margin:.35rem 0 1rem}section{background:var(--paper);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem 1.35rem;margin:0 0 .8rem}section p:last-child{margin-bottom:0}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}code{overflow-wrap:anywhere;font-size:.92em}footer{padding-top:1rem;padding-bottom:2rem;font-size:.9rem}ul{padding-left:1.35rem;margin:.3rem 0 .6rem}li+li{margin-top:.35rem}</style>
+</head>
+<body>
+<main>
+<header><p class="label">Garmin Official Sync</p><h1>隱私權政策</h1><p>本政策說明個人同步工具如何處理 Garmin 活動資料、健康資料和 Google Drive 授權。</p></header>
+<section aria-labelledby="what"><h2 id="what">存取哪些資料</h2><ul><li><strong>Garmin：</strong>使用帳戶擁有者設定的 Garmin Personal API 金鑰讀取活動、原始活動檔與支援的健康指標。原始檔可能包含位置、心率等測量資料；實際欄位依裝置與活動而異。</li><li><strong>Google：</strong>使用 <code>drive.file</code> 確認選取的目的地資料夾，列出同步輸出，以及建立、讀取或更新同步工具自己的檔案。程式不要求 Gmail、通訊錄或整個 Drive 的權限。</li></ul></section>
+<section aria-labelledby="why"><h2 id="why">用途、處理與分享</h2><p>資料僅用於執行帳戶擁有者要求的備份、去重、補抓及同步檢查。同步工作在 GitHub Actions 上執行，輸出寫入帳戶擁有者指定的 Google Drive。工具不會主動公開同步檔、將資料提交至 Git，也不使用資料做廣告、出售資料或訓練通用 AI 模型。檔案的存取者仍取決於你在 Drive 設定的共享權限。</p><p>本工具對從 Google API 取得的資訊之使用與傳輸遵循 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>，包括 Limited Use 要求。</p></section>
+<section aria-labelledby="storage"><h2 id="storage">保存與刪除</h2><p>同步檔保留在指定的 Drive 資料夾，由帳戶擁有者管理與刪除；工具不會自動刪除歷史資料。授權憑證存於私有 GitHub repo 的 Actions Secrets，供同步工作使用，不會存入公開頁面或 Git 版本紀錄。公開說明頁不設登入表單或分析追蹤碼；網站由 GitHub Pages 提供。</p></section>
+<section aria-labelledby="revoke"><h2 id="revoke">停止同步與撤銷授權</h2><p>可停用 GitHub Actions 同步設定，並在 <a href="https://myaccount.google.com/connections">Google 帳戶的第三方連結設定</a>撤銷這個應用程式的存取權。停止同步或撤權不會刪除已寫入 Drive 的檔案；如不再需要，請由帳戶擁有者在 Drive 刪除同步輸出。</p></section>
+<section aria-labelledby="contact"><h2 id="contact">聯絡方式</h2><p>對授權、資料或本政策有疑問，請使用 Google 同意畫面所列的應用程式支援電子郵件。</p></section>
+</main>
+<footer><a href="./garmin-sync.html">回應用程式首頁</a></footer>
+</body>
+</html>
