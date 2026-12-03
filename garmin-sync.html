@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Garmin Official Sync：將帳戶擁有者的 Garmin 活動和健康記錄同步到自己選取的 Google Drive 資料夾。">
+<title>Garmin Official Sync｜應用程式首頁</title>
+<style>:root{color-scheme:light;--ink:#142a34;--text:#304651;--accent:#075b54;--line:#d1e1de;--paper:#fff;--bg:#eff7f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.75 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}main,footer{max-width:48rem;margin:auto;padding:0 1.25rem}main{padding-top:clamp(2rem,7vw,4.5rem)}header{border-top:4px solid var(--accent);padding:1.4rem 0 1.45rem}.label{font-size:.875rem;font-weight:750;letter-spacing:.08em;color:var(--accent);margin:0}h1,h2{color:var(--ink);line-height:1.25}h1{font-size:clamp(2rem,7vw,3.3rem);letter-spacing:-.035em;margin:.5rem 0 .9rem}h2{font-size:1.23rem;margin:0 0 .45rem}p{margin:.35rem 0 1rem}section{background:var(--paper);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem 1.35rem;margin:0 0 .8rem}section p:last-child{margin-bottom:0}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}code{overflow-wrap:anywhere;font-size:.92em}footer{padding-top:1rem;padding-bottom:2rem;font-size:.9rem}ul{padding-left:1.35rem;margin:.3rem 0 .6rem}li+li{margin-top:.35rem}</style>
+</head>
+<body>
+<main>
+<header><p class="label">個人資料同步工具</p><h1>Garmin Official Sync</h1><p>將你自己的 Garmin 活動和健康記錄，備份到你選取的 Google Drive 資料夾。</p></header>
+<section aria-labelledby="how"><h2 id="how">這個工具怎麼運作？</h2><p>同步工作透過 Garmin Connect Personal API 讀取活動原始檔（例如 FIT）、摘要及支援的健康指標，再由 GitHub Actions 將檔案寫入 Google Drive。舊資料不會搬移或覆蓋；同步程式在指定資料夾中管理它自己建立的同步子目錄與檔案。</p></section>
+<section aria-labelledby="access"><h2 id="access">Google Drive 授權範圍</h2><p>使用 <code>drive.file</code>。帳戶擁有者透過 Google 的檔案選擇器指定同步資料夾；程式不要求整個 Google Drive 的存取權。此公開頁面不提供登入、資料上傳或活動查詢功能。</p></section>
+<section aria-labelledby="terms"><h2 id="terms">使用條款與隱私</h2><p>這是供帳戶擁有者自行管理備份的個人工具，不是 Garmin、Google 或 GitHub 的官方產品。僅同步自己有權處理的資料；此工具不提供醫療診斷，也不保證每次排程都準時執行。</p><p>資料用途、保存及撤銷授權方式請見<a href="./garmin-sync-privacy.html">隱私權政策</a>。</p></section>
+</main>
+<footer><a href="./garmin-sync-privacy.html">隱私權政策</a></footer>
+</body>
+</html>
