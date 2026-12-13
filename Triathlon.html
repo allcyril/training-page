@@ -90,20 +90,50 @@ summary{font-size:13px;font-weight:600;cursor:pointer;color:#225343}
 .legend{margin-top:14px}
 @media(min-width:600px){.tbl td,.tbl th,.note-box,.guide,.month-note{font-size:13px}}
 @media(max-width:350px){.tbl td,.tbl th{font-size:10px;padding:6px 2px}}
+
+.race-block{border:1px solid #c8ded2;border-radius:12px;background:#fafffc;padding:13px;margin-bottom:12px;color:#143f32;font-size:12px;line-height:1.65;scroll-margin-top:12px}
+.race-block h2{font-size:15px;font-weight:650;margin:0}
+.race-block .lead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px;margin-bottom:10px}
+.race-block a{color:#1e6351;font-size:12px;text-underline-offset:3px}
+.race-flex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.race-flex button{border:0;border-radius:7px;background:#e7f2eb;color:#234638;text-align:center;padding:9px 1px;font:inherit;cursor:pointer;line-height:1.5}
+.race-flex button:nth-child(2){background:#145c4a;color:white}
+.race-flex strong{display:block;font-size:16px;letter-spacing:-.4px}
+.race-flex small{font-size:11px;display:block}
+.race-block details{padding:8px 0 0;border-top:1px solid #dceae1;margin-top:9px}
+.race-block summary{cursor:pointer;color:#174e3e;font-weight:600}
+.race-block p{line-height:1.7;margin:6px 0 0}
+.race-block button:focus-visible,.race-nav button:focus-visible{outline:2px solid #a2562a;outline-offset:1px}
+.race-block button:hover{box-shadow:inset 0 0 0 1.5px #729b88}
+.race-block .instructions{display:block;color:#526b61;font-size:11px}
+@media(min-width:600px){.race-block{font-size:13px}.race-flex strong{font-size:19px}.race-flex small{font-size:12px}}
+@media(max-width:359px){.race-block{padding:9px}.race-flex small{font-size:10px}.race-flex strong{font-size:14px}}
+
+#pace{scroll-margin-top:12px}
+.race-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}
+.race-nav button{background:#f3f4f0;color:#39574c;padding:9px 1px;border:1px solid #d8e4de;border-radius:7px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.race-nav button[aria-pressed=true]{color:#fff;background:#175a4b;border-color:#175a4b}
+#paceNote{background:#f2f8f4;color:#194537;font-size:13px;line-height:1.65;padding:10px;border-radius:8px;margin:6px 0}
+#paceGrid{font-variant-numeric:tabular-nums;font-size:13px}
+#paceGrid th,#paceGrid td{text-align:right;white-space:nowrap;padding:7px 6px}
+#paceGrid th:first-child{text-align:left}
+#paceGrid tbody tr:last-child{font-weight:bold;background:#f8f7ed}
+#paceGrid[data-goal=A] tr>:nth-child(2),#paceGrid[data-goal=B] tr>:nth-child(3),#paceGrid[data-goal=C] tr>:nth-child(4){background:#e4f3eb;color:#124c3a;font-weight:700}
+@media(max-width:350px){#paceGrid th,#paceGrid td{padding:6px 2px;font-size:11px}.race-nav button{font-size:11px}}
 </style>
 </head>
 <body>
 
 <h1>渣打臺北全馬 → 普悠瑪 → CT226</h1>
-<p class="subtitle">2026 年 12 月至 2027 年 4 月 · 12/13 修訂<br>點選日期查看當天的主課、縮量條件和強度。星號標示重要課程與檢查日。</p>
+<p class="subtitle">2026 年 12 月至 2027 年 4 月 · 12/13 更新跑量與配速<br>點選日期查看當天的主課、縮量條件和強度。星號標示重要課程與檢查日。</p>
 <nav class="month-links" aria-label="選擇月份">
   <a href="#month-12">12 月</a><a href="#month-1">1 月</a><a href="#month-2">2 月</a><a href="#month-3">3 月</a><a href="#month-4">4 月</a>
 </nav>
 <div class="goals-row">
   <div class="goal-card">
     <div class="label">1/10　渣打臺北全馬</div>
-    <div class="val">主攻 3:40 · 備案 3:45</div>
-    <div class="sub">獨立配速 · Garmin 總經過時間</div>
+    <div class="val">主攻 3:40 · 挑戰 3:30</div>
+    <div class="sub">1/3 選目標 · 備案 3:45</div>
   </div>
   <div class="goal-card">
     <div class="label">4/24　台東 CT226</div>
@@ -122,6 +152,23 @@ summary{font-size:13px;font-weight:600;cursor:pointer;color:#225343}
   </div>
 </div>
 
+<section class="race-block" id="four-weeks" aria-labelledby="four-heading">
+  <div class="lead"><h2 id="four-heading">渣打前四週的跑量</h2><a href="#pace">配速與分段表 ↗</a></div>
+  <div class="race-flex">
+    <button type="button" onclick="showModal(2026,12,19)">12/14 起<strong>21–23K</strong><small>12/19 回跑</small></button>
+    <button type="button" onclick="showModal(2026,12,26)">12/21 起<strong>30–34K</strong><small>12/26 長跑</small></button>
+    <button type="button" onclick="showModal(2026,12,30)">12/28 起<strong>25–27K</strong><small>12/30 馬配</small></button>
+    <button type="button" onclick="showModal(2027,1,10)">1/4 起<strong>9K</strong><small>1/10 另計</small></button>
+  </div>
+  <span class="instructions">點週次看重點課。里程含暖身與收操，1/10 全馬另計。疲勞時可低於表列範圍。</span>
+  <p>12/6 到 1/10 相隔 35 天。第一週已用於恢復，接著每週以三跑為主。12/26 預計 18K，12/30 練兩組 3K，1/2 輕鬆跑，1/3 決定目標。</p>
+  <details><summary>12/26 怎麼選距離與跑步天數</summary>
+    <p><b>三跑</b>　12/21 跑 6K，12/23 跑 8K，12/26 依恢復選 16–20K。上週長跑舒服完成 10K 就選 16K，完成 12K 才考慮 18K。18K 時仍能自然說話、動作穩且補給順，才可選擇延長。最晚兩小時收。</p>
+    <p><b>四跑選配</b>　上週輕鬆完成 12K 且習慣連日跑，才將 12/23 的 8K 分為當天 5K 及 12/24 的 3K。這版 12/26 最多 18K，全週至多 32K。</p>
+    <p><b>減量</b>　若前一週未穩定完成 10K，重複已能輕鬆承受的距離。若熱身後依然疲倦，取消強度或休息。略過的公里數不用補。</p>
+  </details>
+</section>
+
 <section class="note-box">
   <b>怎麼選今天的量</b>
   <p>平日合計以 75 分鐘為上限。週末一般長課約 3 小時內，3/7、3/13 另留長騎時段。1/22–26 滑雪及 2/4–10 春節全休。漏課直接跳過。</p>
@@ -132,7 +179,7 @@ summary{font-size:13px;font-weight:600;cursor:pointer;color:#225343}
 
 <details class="hr-box" id="volume">
   <summary>每週訓練量與三項分配</summary>
-  <p class="guide">每週一至週日，單位為時:分。按標準課估算，距離跑約以 6:00/km 或當日目標換算。包含表定雙課與肌力，排除比賽、純選配、移動和額外延長。縮量後以實際完成為準。</p>
+  <p class="guide">每週一至週日，單位為時:分。按標準課估算，距離跑約以 6:00/km 或當日目標換算。包含表定雙課與肌力，排除比賽、純選配、移動和額外延長。12/19、12/26、1/2 分別按 12、18、12K 計。四跑版把 12/23 的 48 分拆成 30 與 18 分，總量不變。縮量後以實際完成為準。</p>
   <table class="tbl weekly">
     <thead><tr><th scope="col">週一</th><th scope="col">游</th><th scope="col">騎</th><th scope="col">跑</th><th scope="col">肌力</th><th scope="col">合計</th></tr></thead>
     <tbody id="weeklyRows"></tbody>
@@ -140,17 +187,32 @@ summary{font-size:13px;font-weight:600;cursor:pointer;color:#225343}
   <p class="guide">1/4、3/22、4/19 三列另有比賽。3/27–28 連賽負荷高，3/29 起先恢復。</p>
 </details>
 
-<details class="hr-box">
-  <summary>1/10 渣打｜配速與出賽判斷</summary>
-  <p class="guide">1/3 決定目標。3:30 留給下一個完整全馬週期。B 標在 28K 前省力，C 標從起跑就用約 5:18/km。用賽道公里牌核對 Garmin 經過時間，補水時間一併計入。</p>
-  <table class="tbl">
-    <thead><tr><th>目標</th><th>5K</th><th>半馬</th><th>28K</th><th>終點</th></tr></thead>
+<details class="hr-box" id="pace">
+  <summary>1/10 渣打｜目標選擇與 Garmin 分段表</summary>
+  <p class="guide">1/3 回顧最近三次重點跑和隔天的恢復。預設採 B，A 需要長跑、配速、恢復和天氣都合適。選擇下方目標，查看對應的起跑策略。</p>
+  <div class="race-nav" role="group" aria-label="選擇全馬目標">
+    <button type="button" data-select="A" aria-pressed="false">A 挑戰 3:30</button>
+    <button type="button" data-select="B" aria-pressed="true">B 主攻 3:40</button>
+    <button type="button" data-select="C" aria-pressed="false">C 備案 3:45</button>
+  </div>
+  <p id="paceNote" aria-live="polite"></p>
+  <table id="paceGrid" class="tbl" data-goal="B" aria-label="各里程的累積經過時間">
+    <thead><tr><th scope="col">里程</th><th scope="col">A · 3:30</th><th scope="col">B · 3:40</th><th scope="col">C · 3:45</th></tr></thead>
     <tbody>
-      <tr><td>B</td><td>26:15</td><td>1:49:25</td><td>2:25:05</td><td>3:39:36</td></tr>
-      <tr><td>C</td><td>26:30</td><td>1:51:49</td><td>2:28:24</td><td>3:43:38</td></tr>
+      <tr><th scope="row">5K</th><td>25:10</td><td>26:15</td><td>26:30</td></tr>
+      <tr><th scope="row">10K</th><td>49:55</td><td>52:05</td><td>53:00</td></tr>
+      <tr><th scope="row">15K</th><td>1:14:40</td><td>1:17:55</td><td>1:19:30</td></tr>
+      <tr><th scope="row">半馬</th><td>1:44:51</td><td>1:49:25</td><td>1:51:49</td></tr>
+      <tr><th scope="row">25K</th><td>2:04:10</td><td>2:09:35</td><td>2:12:30</td></tr>
+      <tr><th scope="row">28K</th><td>2:19:01</td><td>2:25:05</td><td>2:28:24</td></tr>
+      <tr><th scope="row">30K</th><td>2:28:55</td><td>2:35:35</td><td>2:39:00</td></tr>
+      <tr><th scope="row">35K</th><td>2:53:40</td><td>3:01:50</td><td>3:05:30</td></tr>
+      <tr><th scope="row">40K</th><td>3:18:25</td><td>3:28:05</td><td>3:32:00</td></tr>
+      <tr><th scope="row">終點</th><td>3:29:17</td><td>3:39:36</td><td>3:43:38</td></tr>
     </tbody>
   </table>
-  <p class="guide">首 5K 過快就放慢。若清晨已接近 18°C 且預期快速升溫、橋上逆風強或熱身體感偏高，先採 C 標或放下時間目標。腳痛或回跑驗證不足時放棄本次全馬。</p>
+  <p class="guide">Garmin 關閉自動暫停，越過起點開始、過終點停止。表格列出賽道公里牌的累積經過時間，已含水站停留。GPS 距離可能偏長或偏短，用路牌校正。前 5K 比表快就減速。半馬前若明顯吃力，直接降速，避免追趕秒數。</p>
+  <p class="guide">若預期快速升溫、逆風強或熱身偏吃力，下調目標。未充分恢復時重新評估出賽，疼痛或步態異常就停。兩組配速課無法保證 30K 後的耐力。</p>
 </details>
 
 <details class="hr-box">
@@ -249,36 +311,36 @@ a(2026,12,10,'rest','休息','休息或散步 30min。','—');
 a(2026,12,11,'swim','恢復游｜30min','【執行】1200m 技術游（抓水、身體位置），當作 CT226 游泳量化的暖身週。','心率低、輕鬆');
 a(2026,12,12,'bike','騎車 Z2｜60min','【執行】平路輕鬆轉，腿感回穩，不爬坡不看均速。','125–150W｜HR 130–145');
 a(2026,12,13,'rest','散步｜馬後恢復','散步 30min 即可，促進循環。肌力明天週一重啟。','—');
-a(2026,12,14,"str", "恢復肌力｜15分", "走路、上下樓都舒服才做。側躺抬腿、雙腿臀橋各 2×10，動作慢而穩。足部復健依原處方，睡眠不足就休息。", "RPE 2，明天走路要輕鬆", false, {"strength":15});
-a(2026,12,15,"bike", "平路試腿｜45分", "先輕轉 10 分，坐姿騎 25 分，放鬆 10 分。最近若沒有騎，先做 30 分。全程小齒比，記錄膝外側與隔晨反應。", "RPE 2–3，可完整說話", false, {"bike":45});
-a(2026,12,16,"swim", "重拾水感｜30分", "目標 1,000m。200m 熱身＋6×50m 練吐氣和抓水＋4×100m 輕鬆游＋100m 放鬆。每趟休 15–25 秒，到時間就收。", "RPE 2–3，肩背放鬆", false, {"swim":30});
-a(2026,12,17,"rec", "新竹馬後第一次試跑｜4–5K", "先快走 5 分，走路、下樓和推蹬皆舒服才起跑。平路先跑 2K，再決定是否繼續。記錄右拇趾、足弓和膝外側在跑中、跑後及隔晨的反應。", "RPE 2–3，能聊天，步態改變即停", true, {"run":30});
-a(2026,12,18,"swim", "輕鬆技術游｜35分", "目標 1,200m。200m 熱身＋8×50m 單趟專注一個動作＋5×100m 放鬆巡航＋100m 收操。肩背疲勞改 20 分。若 12/16 才首次回到泳池，今天先維持同樣距離。", "RPE 2–3，休 15–20 秒", false, {"swim":35});
-a(2026,12,19,"z2", "第二次輕跑｜5–8K", "12/17 及隔晨都正常才跑。先跑 5–6K，步態自然、出力穩定才延至 8K。維持能說完整句子的速度。", "RPE 2–3，約 5:45–6:15/km 或更慢", false, {"run":36});
-a(2026,12,20,"bike", "輕鬆有氧騎｜60分", "昨天跑後至今都舒服才騎。10 分輕轉、40 分平路有氧、10 分放鬆。若腿還沉就休。結束後確認本週兩次跑的隔日反應。", "RPE 2–3，順踩", false, {"bike":60});
-a(2026,12,21,"str", "髖與後鏈｜20分", "側抬腿、臀橋、徒手髖鉸鏈各 2×10。上週若推蹬或下樓仍有痛，先暫停跑步進階並評估。", "RPE 2–3，保留 3 次以上餘力", false, {"strength":20});
-a(2026,12,22,"z2", "輕鬆跑｜6K", "先慢跑 1K，中間 4K 以完整對話強度前進，最後 1K 放鬆。若 12/19 只穩定跑到 5K，今天就守 5K。", "RPE 3，平路", false, {"run":36});
-a(2026,12,23,"swim", "技術游與分段配速｜40分", "200m 熱身＋6×50m 抓水＋6×100m 均速＋200m 放鬆，共 1,300m。每趟休 20 秒，記錄六趟時間和體感。CSS 測驗移到 2/17，先把泳姿游穩。", "RPE 3–4，最後一趟仍能維持動作", false, {"swim":40});
-a(2026,12,24,"z2", "有氧跑與節奏提醒｜6K", "先跑 3K，恢復穩才穿插 3×2 分鐘約 5:10–5:15/km，組間慢跑 2 分，剩下輕鬆跑到總量。腳感普通就全程輕鬆。", "輕鬆 RPE 3，短段最多 4", false, {"run":36});
-a(2026,12,25,"swim", "家庭日彈性游｜25分", "有空才游。200m 熱身＋6×100m 輕鬆＋100m 放鬆，共 900m。睡眠不足或家庭有安排就整天休息。", "選配，RPE 2", false);
-a(2026,12,26,"long", "連續跑與補給演練｜10–12K", "上週能舒服跑 8K，且本週兩次跑和隔晨均穩，才跑 10K。10K 仍從容才延至 12K。若上週只到 5–6K，今天先守 7–8K。\n用比賽早餐和熟悉的膠，從第 20 分鐘起試每 25–30 分鐘配水一次。記總經過時間、腸胃、後段推蹬和隔日反應。", "RPE 3，無快收", true, {"run":66});
-a(2026,12,27,"bike", "恢復檢查與輕轉｜60分", "起床先確認腳底第一步、下樓與推蹬。都正常才輕鬆騎，否則休。確認能否連續跑 10K 且隔天無反應，再決定 12/29 是否練馬拉松配速。", "RPE 2，可縮至 30 分", true, {"bike":60});
-a(2026,12,28,"swst", "技術游與輕肌力｜30＋15分", "游 1,000m，200m 熱身＋6×100m 技術巡航＋200m 放鬆。另做側抬腿與雙腿臀橋各 2×10。週末有殘餘痠痛就只游或休息。", "RPE 2，避免肌肉痠痛", false, {"swim":30,"strength":15});
-a(2026,12,29,"mp", "渣打配速驗證｜9K", "12/26–27 過關才執行。熱身 2K，接 5K 持續跑 5:10–5:13/km，再慢跑 2K。前段壓住，記第 1K 和第 5K 的體感、呼吸與推蹬。\n若需要咬牙、動作變形或心率與體感同步異常升高，提前改輕鬆跑。未通過前次檢查就只輕鬆跑 5–6K。", "主段 RPE 4，最多 5，能說短句", true, {"run":50});
-a(2026,12,30,"bike", "輕鬆轉腿｜45分", "10 分熱身，25 分坐姿輕轉，10 分收操。昨晚沒睡好或足膝有反應就休。", "RPE 2–3", false, {"bike":45});
-a(2026,12,31,"z2", "跨年輕跑｜5–6K", "平路連續輕跑，前 10 分更慢。今天以能順暢聊天、隔天雙腿輕鬆為準。若有疲勞，縮到 20 分鐘或休息。", "RPE 2–3", false, {"run":36});
+a(2026,12,14,"rest", "馬後第八天｜全休", "把這天留空，不補上週跑量。日常活動照常。若想動一動，可散步 15–20 分鐘。明早走路、下樓和推蹬都自然，才開始輕跑。", "休息", false);
+a(2026,12,15,"rec", "第一次回跑｜5K", "先走 5 分鐘，平路極輕鬆跑 2K，再決定是否跑到 5K。不要跟配速或追錶，結束應覺得還能多跑一段。\n記下雙腿的輕重感與隔晨反應。若平常的輕鬆速度需要喘，今天在 3K 就收。", "RPE 2–3，能說完整句子", true, {"run":30});
+a(2026,12,16,"swim", "放鬆技術游｜30分", "200m 暖身，6×50m 練吐氣與抓水，4×100m 輕鬆巡航，100m 收操。每趟休 15–25 秒。共 1,000m 或 30 分鐘，先到就停。若昨天跑後還沉，縮至 20 分或休息。", "RPE 2–3，輕鬆蹬牆", false, {"swim":30});
+a(2026,12,17,"z2", "穩定輕跑｜6K", "12/15 跑完和隔天都輕鬆，再做 1K 放慢、4K 均速、1K 收操。全程平路，不加速收尾。若週二只跑到 3K，今天先重複 3–4K。若今天才首次回跑，改做 12/15 那堂。", "RPE 3，約 5:45–6:15/km 或更慢", false, {"run":36});
+a(2026,12,18,"rest", "長跑前放鬆｜休息", "預設休息。前兩跑都輕鬆且睡得好，可選 20 分鐘技術游，最多 600–700m。避免強力打水、腿部重訓或額外跑步。", "選配游泳 RPE 2", false);
+a(2026,12,19,"long", "連續輕鬆跑｜10–12K", "週二 5K、週四 6K 及各自隔晨都順利，先做 10K。前 2K 放慢，中間按能說整句話的強度跑。到 10K 仍能聊天、步幅穩、沒有局部痛，可到 12K。最晚 75 分鐘收。若本週只順利跑過一次，做 6–8K 就好。\n穿預計比賽的鞋襪，試熟悉的早餐與補給。若已習慣，可在第 20、50 分鐘配水吃膠。明早再決定下週跑量。", "RPE 3，平路，無快收", true, {"run":72});
+a(2026,12,20,"bike", "長跑翌日輕轉｜45分", "先感受下樓、走路和推蹬。都正常再騎 10 分暖身、25 分坐姿輕踩、10 分收操。腿還沉就休息。\n記錄昨天連續跑的公里數、最後 3K 呼吸和今早腿感。下週以此決定長跑距離。", "RPE 2，輕齒比、踩踏順暢", true, {"bike":45});
+a(2026,12,21,"z2", "輕鬆跑｜6K", "週末恢復正常才跑。前 1K 慢下來，之後維持可完整對話的速度。若睡眠差或腿沉，減到 3–4K 或休息，之後不補里程。\n本週預設週一、三、六跑。若習慣連兩天慢跑且上週完成 12K 很輕鬆，可將週三 8K 拆成三、四兩天的 5K 和 3K。", "RPE 2–3，平路", false, {"run":36});
+a(2026,12,22,"swim", "維持水感｜35分", "200m 暖身、6×50m 技術、6×100m 穩定巡航、100m 放鬆。共 1,200m 或 35 分鐘，每趟休 20 秒。肩背疲倦或時間不足，縮至 20 分鐘。若另有球類活動，控制強度，省略額外訓練。", "RPE 3，動作放鬆", false, {"swim":35});
+a(2026,12,23,"z2", "有氧跑｜8K", "標準三跑版做 8K。2K 暖身、5K 均速、1K 收操。只確認跑姿與呼吸，不測速度。\n四跑版今天只跑 5K，留 3K 給明天。若平常沒有連日跑習慣，用三跑版。昨天若有高強度活動，今天改為 4–5K 恢復跑或休息。", "RPE 3，約 5:45–6:15/km 或更慢", false, {"run":48});
+a(2026,12,24,"rest", "四跑版才跑｜休或3K", "三跑版休息。只有昨天主動拆成 5K、今早雙腿輕鬆者，才可以極慢跑 3K，約 18 分鐘。昨天若是因為疲勞而縮量，今天休息。\n選擇四跑版，週六最長 18K。兩天合計最多 8K。", "選配 RPE 2，不加速", false);
+a(2026,12,25,"rest", "家庭日｜全休", "不補跑或重訓。準備已穿過的鞋襪、早餐、水和熟悉的膠。選可在 12K、16K 或 18K 提早回家的平路，長跑關閉自動暫停。", "休息，優先睡眠", false);
+a(2026,12,26,"long", "長跑與補給演練｜16–20K", "預計 18K。全程輕鬆，最長 2 小時，距離、時間先到就收。\n12/19 穩定跑 10K 且本週恢復良好，今天最多 16K。上次完成 12K，隔天正常且本週輕鬆跑順暢，今天可到 18K。若上次少於 10K，重複已能輕鬆完成的距離，別跳到 16K。若仍未恢復就休息。\n只有三跑版、上次 12K 後正常、18K 時仍能說整句話、推蹬穩、腸胃舒服，才選擇延長至 20K。四跑版在 18K 收。最後 3K 維持原出力，記錄有沒有變喘或縮步。\n用比賽早餐。若每包確含碳水 28g 且已習慣，可在第 20、50、80 分鐘配水補給，接近兩小時才考慮第 110 分鐘。運動飲料也計入。若越跑越痛或動作改變，立即停止。", "RPE 3，約 5:45–6:15/km，可更慢。全程不催速", true, {"run":108});
+a(2026,12,27,"bike", "恢復檢查與輕轉｜30分", "先比較下樓、推蹬和日常走路與上週有沒有不同。正常才輕踩 30 分鐘，腿沉直接休息。\n記昨天實跑里程、經過時間、末段呼吸與步幅、每小時碳水和腸胃反應。若到週一仍未恢復，不加跑。", "RPE 2，全程低阻力", true, {"bike":30});
+a(2026,12,28,"rec", "恢復跑｜5K", "長跑後雙腿回到平常狀態才慢跑 5K。前 10 分鐘若越跑越沉，直接停下。今天可以整堂刪除，不移到明天。", "RPE 2，毫不費力", false, {"run":30});
+a(2026,12,29,"swim", "技術游｜30分", "200m 暖身、6×50m 技術、4×100m 輕鬆游、100m 收操，共 1,000m 或 30 分。若仍有長跑疲勞，改休息。明天才做配速課。", "RPE 2–3", false, {"swim":30});
+a(2026,12,30,"mp", "全馬配速練習｜10K", "距長跑四天。已舒服跑完至少 16K、日常和熱身都正常才做主課。2K 暖身＋3K 目標配速＋1K 慢跑＋3K 相同配速＋1K 收操。\n預設 B 配速 5:10–5:13/km。12/26 輕鬆跑完至少 18K、次日輕鬆且今天狀態好，才可選 A 配速 4:58–5:00/km。兩段採同一目標，首組不要偷快。\n記下兩組末段的體感、呼吸及姿勢。若第一組已吃力或第二組需硬撐，放掉配速直接慢跑。腿沉就改 5–6K 輕鬆跑，疼痛就停。這堂只能檢查節奏，無法預測 30K 後的耐力。", "主段 RPE 4–5，能說短句，保有餘力", true, {"run":54});
+a(2026,12,31,"bike", "跨年輕轉｜30分", "平路或訓練台小齒比 30 分鐘。昨天若有疲勞殘留，今天全休。記錄兩組配速與隔晨腿感，不再重做測試。", "RPE 2，坐姿輕鬆踩", false, {"bike":30});
 
 // 1 月
-a(2027,1,1,"swim", "技術游｜30分", "200m 熱身＋8×50m 練換氣和身體位置＋3×100m 穩定游＋100m 放鬆，共 1,000m。跨年睡不夠就休。", "RPE 2–3", false, {"swim":30});
-a(2027,1,2,"long", "渣打前最後一次連續跑｜12–14K", "12/26 已穩定完成 10–12K 且 12/29 跑後無異常，今天先做 12K。上次已到 12K、今天仍能聊天且步態穩才到 14K。若前次未達，退回已能承受的距離。\n全程平路，穿比賽鞋襪，關閉自動暫停。試用預定早餐，20、45、70 分鐘按已習慣的方式補給配水。比對最後 3K 和中段的呼吸、步幅與推蹬。", "RPE 3，放鬆跑完，14K 封頂", true, {"run":84});
-a(2027,1,3,"check", "渣打出賽與目標判斷｜全休", "先看走路、下樓和推蹬，再回看兩週紀錄。\nB 標 3:40｜連續兩週回跑穩定、12/29 的 5K 馬配從容、1/2 能順跑 14K 且今早足膝正常，睡眠與疲勞也回穩。\nC 標 3:45｜連續跑 12–14K 與隔晨都正常，只有馬配偏吃力。全程從約 5:18/km 起跑。\n若未完成連續跑驗證、疼痛增加、走路不順或仍有明顯疲勞，放棄這次全馬，先評估與恢復。短課通過也無法保證 30K 後的耐力。", "休息，今天不用測跑", true);
-a(2027,1,4,"str", "賽前活動度｜15分", "髖部活動、側抬腿和雙腿臀橋各 1–2 組，動作保持輕鬆。腿沉就全休。", "RPE 1–2", false, {"strength":15});
-a(2027,1,5,"mp", "賽速提醒｜5K", "先跑 2K。按 1/3 選定的目標做 3×2 分鐘比賽節奏，組間慢跑 2 分鐘，餘程放鬆。若還有疲勞，改 3K 輕鬆或休。", "B 約 5:11/km，C 約 5:18/km", false, {"run":29});
-a(2027,1,6,"swim", "放鬆游｜25分", "200m 慢游＋4×100m 技術游＋200m 放鬆，共 800m。可略過以補睡眠。", "RPE 2，不加午跑", false, {"swim":25});
-a(2027,1,7,"rec", "最後鬆跑｜4K", "跑熟悉平路，前後都輕鬆。記住前 5K 的克制感，腳感普通就縮至 15 分鐘。", "RPE 2–3", false, {"run":24});
-a(2027,1,8,"rest", "賽前休息｜全休", "確認清晨交通、寄物、早餐、天氣與水站。主食分散到三餐和點心，採用已試過的份量。設定 Garmin 顯示經過時間、單圈時間、圈距與心率。", "休息", false);
-a(2027,1,9,"rest", "裝備確認與早睡｜全休", "核對 05:00 起跑安排。只用長跑試過的鞋襪、早餐與補給。關閉自動暫停，準備每 5K 依賽道公里牌手動按圈。\n確認 05:00–09:00 溫度、日照與風。預期後段逼近新竹馬的熱感就下修目標。若有發燒、走路痛或步態異常，取消出賽。", "不安排喚醒跑", false);
-a(2027,1,10,"race", "渣打臺北全馬｜42.195K", "05:00 起跑。自己控速，越過起點啟動 Garmin，過終點才停。全程計入水站與走路，里程以賽道標示校正。\nB 標路線｜首 5K 5:15/km，之後至 28K 約 5:10/km。5K 26:15、10K 52:05、半馬 1:49:25、28K 2:25:05。28K 後守 5:15/km，30K 2:35:35、35K 3:01:50、40K 3:28:05、終點約 3:39:36。若首 5K 快於 26:00，立即放慢。坡道、逆風守出力。\nC 標路線｜5:18/km，10K 53:00、半馬 1:51:49、30K 2:39:00、終點約 3:43:38。若 B 標在半馬前已偏硬，立刻轉輕鬆，依剩餘體力重估。\n28K、35K 檢查推蹬、呼吸與補給。腿失去彈性就降速，必要時水站短走。身體穩定才維持原配速，不追回損失。\n補給｜若已適應每包 28g，參考第 20、45、70、95、120、145、170、195 分配水，共 224g，運動飲料另計並調整膠量。只用練過的攝取率。步態改變、疼痛加重或暈眩要停下評估，必要時找醫護。", "B 破 3:40，C 破 3:45。今天以均速和後程為優先。", true);
+a(2027,1,1,"rest", "元旦｜全休", "照常吃飯、散步、睡飽。準備明天的早餐和比賽裝備。前面漏課一概跳過，接下來按減量週執行。", "休息", false);
+a(2027,1,2,"long", "裝備與早餐彩排｜10–12K", "全程輕鬆，先跑 10K，配速課後恢復正常、10K 仍輕鬆才到 12K。最長 75 分。若之前減量或仍疲倦，縮為 6–8K 或休息，不補長跑。\n用比賽早餐、鞋襪、熟悉的補給和錶面。關閉自動暫停，第 20、50 分鐘按演練方式吃喝。最後 2K 不加速，明早再選目標。", "RPE 3，能自然說話", true, {"run":72});
+a(2027,1,3,"check", "渣打目標判斷｜全休", "回顧 12/26 長跑、12/30 兩組配速及 1/2 輕跑的當天和隔晨。以下是配速取捨，短課無法保證跑完全馬。\nA 挑戰 3:30｜輕鬆完成至少 18K，末段姿勢穩、補給順。兩組 3K 都在 4:58–5:00/km，第二組體感至多 5/10，不需硬撐。昨天 10–12K 輕鬆，今天也正常。比賽涼爽、願意承擔後段掉速才考慮。\nB 主攻 3:40｜至少 16K 及隔晨穩定，兩組 3K 在 B 配速或更快仍從容，昨天至少 10K 順利。\nC 備案 3:45｜長跑至少 16K 和昨天 10K 均輕鬆，只有配速課偏吃力，當下已恢復。\n若長跑或恢復資料不足，不硬訂完賽時間，重新評估出賽。步態異常、走路痛或明顯疲勞持續，不跑全馬。", "今天不測跑。賽前可下調目標", true);
+a(2027,1,4,"str", "活動度｜15分", "舒展髖踝，做熟悉的徒手臀橋和側抬腿各 1–2 組，不做力竭或新動作。若仍疲倦全休。", "RPE 1–2", false, {"strength":15});
+a(2027,1,5,"mp", "節奏提醒｜5K", "2K 暖身，做 3×2 分鐘已選目標的節奏，組間慢跑 2 分鐘，輕鬆收操至總共 5K。只喚醒腳感，配速不必更快。若身體沉重就改 3K 輕鬆跑或休息。", "A 約 4:59/km，B 約 5:12/km，C 約 5:18/km", false, {"run":29});
+a(2027,1,6,"swim", "輕鬆游｜25分", "200m 慢游、4×100m 輕鬆、200m 收操，共 800m 或 25 分鐘。睡眠優先，可跳過。", "RPE 2，不另加跑", false, {"swim":25});
+a(2027,1,7,"rec", "最後鬆跑｜4K", "平路慢跑，不追心率或速度。練習前 1K 留力的感覺。狀態普通就 15 分鐘收，出現痛感不要用測跑確認。", "RPE 2–3", false, {"run":24});
+a(2027,1,8,"rest", "賽前休息｜全休", "確認起跑、寄物、交通與水站。三餐選熟悉好消化的主食，少試新品。睡眠和正常補水優先。", "休息", false);
+a(2027,1,9,"rest", "確認裝備與目標｜全休", "確認清晨至完賽時的氣溫、濕度與風。若會明顯升溫或精神不佳，提前下調目標。若有發燒、走路痛或步態異常，取消出賽。\n只用試過的早餐、鞋襪和膠。Garmin 關閉自動暫停，顯示總經過時間、圈均配速和距離。想按路牌手動計圈時，先關閉自動計圈。", "今晚決定起跑上限，明天不跟人搶快", false);
+a(2027,1,10,"race", "渣打臺北全馬｜42.195K", "05:00 起跑，依大會公告為準。越過起點啟動 Garmin，通過終點才停。所有水站和走路都計入，用賽道公里牌比對經過時間。\n起跑前按 1/3 結果選一條路線。溫熱、逆風或身體偏沉就降一級。不要跟著別人跑。\nA 挑戰｜前 5K 5:02/km，之後約 4:57/km。5K 25:10、10K 49:55、半馬 1:44:51、30K 2:28:55、終點 3:29:17。\nB 主攻｜前 5K 5:15/km，至 28K 約 5:10/km，之後 5:15/km。5K 26:15、10K 52:05、半馬 1:49:25、30K 2:35:35、終點 3:39:36。\nC 備案｜全程約 5:18/km。5K 26:30、10K 53:00、半馬 1:51:49、30K 2:39:00、終點 3:43:38。\n比預定快就放慢。半馬前已吃力，立刻下調，後面不追秒。28K 和 35K 檢查呼吸、步態及進食。\n沿用長跑補給。若每包有 28g 碳水且已練過，可於第 20、50、80、110、140、170、200 分鐘配水吃膠。飲料的碳水也要算，按口渴和天氣調整。愈跑愈痛、步態改變或頭暈要停下並找現場醫護。", "依總經過時間評估。A 破 3:30，B 破 3:40，C 破 3:45", true);
 a(2027,1,11,"rest", "全馬隔日｜全休", "補足三餐、睡眠與水分。記錄 28K 後是否有走路、後段配速、補給量與足膝反應。", "休息", false);
 a(2027,1,12,"rest", "恢復觀察｜全休", "走路舒服才短暫散步。觀察下樓、腳底第一步、拇趾推蹬及膝外側。", "休息", false);
 a(2027,1,13,"swim", "選配恢復游｜20分", "走路、進出泳池都舒服才做。最多 600–700m，分 50–100m 輕鬆游，輕蹬牆。疲倦就休息。", "選配，RPE 1–2", false);
@@ -398,8 +460,8 @@ a(2027,4,30,"rest", "賽季回顧｜全休", "回顧游泳後段、騎車末小�
 
 const months = [
   {year:2026,month:12,name:"2026 年 12 月｜新竹馬後恢復與渣打備賽",
-   sub:"12/17 試跑 · 12/26 連續跑 · 12/29 馬拉松配速",
-   note:"12/14 起三週跑量依序約 9–13K、22–24K、26–29K，第三週含 1/2。若需要縮量就照當日說明做。12/22 起接三鐵主表，重疊日期只做一份。"},
+   sub:"12/15 回跑 · 12/26 長跑與補給 · 12/30 兩組 3K",
+   note:"12/14 起每週預設三跑，依序約 21–23K、30–34K、25–27K。12/24 只有拆分週三 8K 才跑。兩份課表的 12 月相同，每天只做一份。"},
   {year:2027,month:1,name:"2027 年 1 月｜渣打全馬與賽後重建",
    sub:"1/2 連續跑 · 1/3 決定目標 · 1/10 渣打 · 1/22–26 滑雪",
    note:"1/10 前先練控制開局。賽後第一週休息和輕量游騎，最快 1/20 試跑。滑雪也會累積腿部疲勞，返家後從輕鬆游、短跑和短騎重新接起。"},
@@ -524,6 +586,31 @@ function closeModal(e){
   if(!e || e.target === document.getElementById('modalOverlay'))
     document.getElementById('modalOverlay').classList.remove('open');
 }
+
+const paceText = {
+  A: '先守 5:02/km，過 5K 後才到 4:57/km。只在長跑至少 18K 輕鬆、兩組 3K 都以 4:58–5:00/km 完成且體感不超過 5/10、1/2 輕跑及隔晨正常、比賽涼爽時考慮。接受後段可能掉速。',
+  B: '前 5K 以 5:15/km 開局，接著至 28K 約 5:10/km，再守 5:15/km。適合長跑至少 16K、兩組 3K 以 5:10–5:13/km 或更快仍從容，1/2 至少 10K 和隔晨正常。',
+  C: '從起跑就用約 5:18/km。適合長跑至少 16K、1/2 至少 10K 都輕鬆，配速課偏硬但目前已恢復的情況。若持續疲倦，取消時間目標。'
+};
+function selectPace(goal) {
+  document.getElementById('paceNote').textContent = paceText[goal];
+  document.getElementById('paceGrid').dataset.goal = goal;
+  document.querySelectorAll('[data-select]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.select===goal)));
+}
+document.querySelectorAll('[data-select]').forEach(btn=>btn.addEventListener('click',()=>selectPace(btn.dataset.select)));
+selectPace('B');
+function openPace() {
+  if(location.hash==='#pace') {
+    const panel=document.getElementById('pace');
+    panel.open=true;
+    panel.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',openPace);
+window.addEventListener('load',openPace);
+document.querySelectorAll('a[href="#pace"]').forEach(link=>link.addEventListener('click',()=>{document.getElementById('pace').open=true;}));
+
+window.addEventListener('keydown',function(event){if(event.key==='Escape')closeModal();});
 </script>
 </body>
 </html>
