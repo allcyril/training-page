@@ -54,12 +54,28 @@ h1{font-size:17px;font-weight:600;margin-bottom:2px}
 .modal-detail{font-size:13px;color:#444;line-height:1.7;margin-bottom:12px;white-space:pre-line}
 .modal-hr{font-size:12px;color:#666;background:#f5f5f0;padding:8px 12px;border-radius:8px;line-height:1.6}
 .modal-close{width:100%;padding:12px;background:#f0efe8;border:none;border-radius:10px;font-size:14px;font-weight:500;color:#333;cursor:pointer;margin-top:12px}
+.cal-day{min-width:0;overflow-wrap:anywhere}
+button.cal-day{font:inherit;text-align:left;border:0;border-right:1px solid #e5e5e0;display:flex;flex-direction:column;align-items:stretch;gap:2px}
+button.cal-day:last-child{border-right:0}
+.cal-day:focus-visible{outline:2px solid #216052;outline-offset:-2px}
+.day-dist,.day-num{font-variant-numeric:tabular-nums;line-height:1.35}
+.day-badge{padding:2px 0}
+.day-dist{font-size:10px}
+.month-block{scroll-margin-top:12px}
+.month-sub,.subtitle,.goal-card .label,.goal-card .sub{color:#60675f}
+.month-sub,.goal-card .sub{line-height:1.5}
+.note-box p,.guide p{margin-top:6px}
+.note-box a,.subtitle a{color:#126150}
+.modal-detail{font-size:14px;line-height:1.75}
+.modal{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+@media(min-width:600px){.day-badge,.day-dist,.day-num{font-size:12px}.cal-day{min-height:72px}}
+@media(max-width:380px){body{padding:8px}.cal-day{padding:3px 2px}.day-dist{font-size:9px}}
 </style>
 </head>
 <body>
 
 <h1>上半季總課表 <span style="font-size:12px;color:#c0392b">新竹馬｜sub3:30目標</span></h1>
-<p class="subtitle">2026/8/1 – 2026/12/31｜點任一天看完整課表｜🏊💪週一＝游泳＋肌力日<br>環島旅遊 8/3–9 · 北橫 9/18 · 半馬 11/8 · 新竹馬 12/6（依恢復與耐久評估）</p>
+<p class="subtitle">2026 年 8–12 月 · <a href="#month-12">查看 12 月回跑課表</a> · <a href="Triathlon.html">渣打與三鐵主表</a><br>點選日期查看當天課程。新竹馬之前的內容保留當時的計畫。</p>
 
 <div class="goals-row">
   <div class="goal-card">
@@ -89,30 +105,27 @@ h1{font-size:17px;font-weight:600;margin-bottom:2px}
 </div>
 
 <div class="hr-box">
-  <h2>歷史HRR區間參考｜非實測LT1／LT2｜騎FTP暫參考216W</h2>
+  <h2>上半季歷史區間參考 · FTP 216W 為舊值</h2>
   <div class="hr-grid">
     <div class="hr-item" style="background:#E1F5EE"><b>118–132 bpm</b>跑 Z1／恢復跑（50–60% HRR）</div>
     <div class="hr-item" style="background:#EAF3DE"><b>133–147 bpm</b>跑 Z2／長跑底（60–70% HRR）</div>
     <div class="hr-item" style="background:#E6F1FB"><b>148–161 bpm</b>跑 Z3／穩定跑／MP 前段（70–80% HRR）</div>
     <div class="hr-item" style="background:#FAECE7"><b>162–176 bpm</b>跑 Z4／Tempo／閾值（80–90% HRR；課表主段 163–175）</div>
     <div class="hr-item" style="background:#FCE4EC"><b>176–190 bpm</b>跑 Z5／VO2max（90–100% HRR；間歇主段 176–185）</div>
-    <div class="hr-item" style="background:#E6F1FB"><b>輕鬆5:45–6:15/km｜目標MP約4:57/km</b>輕鬆可更慢；LT1待測。MP須先評估，不設腕式心率硬上限。</div>
+    <div class="hr-item" style="background:#E6F1FB"><b>輕鬆 5:45–6:15/km｜新竹馬原訂 4:57/km</b>輕鬆可更慢；LT1待測。MP須先評估，不設腕式心率硬上限。</div>
     <div class="hr-item" style="background:#D6EAF8"><b>125–160W</b>騎 Z2 有氧底</div>
-    <div class="hr-item" style="background:#C2E0F4"><b>145–155W</b>CT226 賽事功率（IF 0.67–0.72）</div>
+    <div class="hr-item" style="background:#C2E0F4"><b>145–155W</b>CT226 舊功率參考，待長騎校正</div>
     <div class="hr-item" style="background:#FAEEDA"><b>190–203 / 205–227W</b>SST 甜蜜點 / 門檻</div>
-    <div class="hr-item" style="background:#D9F2F7"><b>2:30/100m</b>游泳賽配速（CSS 12/23 實測後校正）</div>
+    <div class="hr-item" style="background:#D9F2F7"><b>2:30/100m</b>游泳賽事參考，2/17 校正 CSS</div>
   </div>
 </div>
 
 <div class="note-box">
-  <b>2026/11/24 修訂｜sub3:30目標・減量與足部反應優先</b><br>
-  <b>賽季主表：</b>12/6前以Marathon為主；12/7–20共同恢復過渡；12/21銜接休整；12/22起以Triathlon為主。兩表重疊日期只執行一份，不相加。<br>
-  <b>跑步強度：</b>輕鬆跑暫參考5:45–6:15/km，可更慢，以RPE 2–3、可完整說話為準；這不是實測LT1。LT1與LT2不能由HRR區間或單場成績直接定案。12/6目標改sub3:30，目標MP約4:57/km（含補給耗時）；5:00/km全程是3:30:59。這是比賽目標，不是實測LT1或日常有氧配速，也不是達標保證。腕式心率異常時不追數字，品質課以可靠量測輔助。<br>
-  <b>負荷與復健：</b>日常走路、推蹬無痛且步態正常，前次運動與隔日未加重才維持或逐步增加；症狀未穩定不加速、不補長跑。跑中不適增加、疼痛或步態改變即停止；持續或惡化須回診。提踵、拇趾負重與其他復健依治療師處方，不能以心肺數據正常當作組織已恢復。<br>
-  <b>耐久能力：</b>大部分時間保持輕鬆，靠穩定週量、恢復與逐步延長建立，不把每堂都跑在LT1上緣，也不把平日全部改成20k以上。長課同時練習補給並追蹤隔日反應；不以單堂28k作為參賽資格。<br>
-  <b>目前優先順序：</b>11/21已完成28.08k／2:18:27（均速4:56，混合強度並含暫停，非全馬保證）。11/24–12/6只做減量與短配速提醒，不補長跑、不做資格測驗。sub3:30須足部、恢復與天氣均允許；不強制最後加速。以下舊月份保留的是原計畫，不表示實際完成。
+  <b>12/13 更新 · 新竹馬後銜接渣打全馬</b>
+  <p>12/6 前為歷史課表。12/7–20 共同恢復，12/21 輕量肌力，12/22 起依<a href="Triathlon.html#month-12">下半季主表</a>執行。12 月兩份表同步，同日只做一次。</p>
+  <p>12/17 先試跑，12/26 練連續跑與補給，12/29 驗證 5K 馬拉松配速。1/2 跑 12–14K，1/3 根據隔晨反應決定是否出賽。1/10 以 3:40 為主、3:45 為備案。</p>
+  <p>走路、下樓及推蹬正常，前次課後與隔晨無加重才進階。輕鬆跑約 5:45–6:15/km 或更慢。足弓或拇趾痛增加、膝外側刺痛或步態改變就停，持續不適先回診。恢復較慢先減量，漏掉的課直接跳過。</p>
 </div>
-
 
 <div class="legend">
   <span class="leg" style="background:#EDE7F6;color:#3a2a6a">💪肌力</span>
@@ -314,24 +327,24 @@ a(2026,12,10,'rest','休息','休息或散步 30min。','—');
 a(2026,12,11,'swim','恢復游｜30min','【執行】1200m 技術游（抓水、身體位置），當作 CT226 游泳量化的暖身週。','心率低、輕鬆');
 a(2026,12,12,'bike','騎車 Z2｜60min','【執行】平路輕鬆轉，腿感回穩，不爬坡不看均速。','125–150W｜HR 130–145');
 a(2026,12,13,'rest','散步｜馬後恢復','散步 30min 即可，促進循環。肌力明天週一重啟。','—');
-a(2026,12,14,'swst','🏊游＋💪肌力（重啟）','過渡週開始，🏊💪週一節奏原封延續。\n【游泳】輕鬆技術游 30min。\n【肌力】prehab 重啟。'+PREHAB,'游：輕鬆｜肌力：輕');
-a(2026,12,15,'bike','騎車 Z2｜75min','【執行】Z2 有氧，可加 1–2 段輕起伏試腿，不做強度。','130–160W｜HR 135–150');
-a(2026,12,16,'swim','游泳 技術｜40min','【執行】1500m：技術組合（抓水 drill＋6×50m 節奏）。\n8月教練教的動作在這裡開始「加量鞏固」。','技術優先');
-a(2026,12,17,'rec','馬後第一跑｜5k','【執行】心率 118–132、配速無所謂。\n【ITBS】膝外側任何緊繃→立刻改走。第一跑只是確認腿回來了。','心率 118–132 bpm');
-a(2026,12,18,'swim','游泳 技術｜40min','【執行】1500m 技術＋4×100m 找配速感。','技術優先');
-a(2026,12,19,'lb','騎車 Z2｜90min','【執行】Z2 有氧 90min，重新累積坐墊時間。','130–160W｜HR 135–150');
-a(2026,12,20,'z2','輕跑 Z2｜8k','【執行】心率 133–147，輕鬆。跑感回歸即可。','心率 133–147 bpm');
-a(2026,12,21,'swst','🏊游＋💪肌力（Base 期啟動）','過渡結束，明天起進入 CT226 專項期。\n【游泳】技術游 30–40min。\n【肌力】12 月中起加強期，可開始加負荷（含引體向上課表）。'+PREHAB,'游：輕鬆｜肌力：加強期');
-a(2026,12,22,'bq','騎質量 SST-lite｜75min','【執行】熱身 15min＋2×10min @ 190–200W（SST 下緣，休 5min）＋緩和。\n馬拉松季騎車只有 Z2，這是引擎重啟第一堂，保守進。','190–200W SST 下緣');
-a(2026,12,23,'swim','游泳 CSS 基準測｜50min','【執行】充分熱身後：400m 計時＋休＋200m 計時 → CSS =（400T−200T）/2 per 100m。\n這個數字定接下來所有游泳間歇配速，認真游、回報給 Claude 校正課表。','CSS 基準測 ★');
-a(2026,12,24,'z2','輕跑 Z2＋strides｜8k','【執行】Z2 8k＋4×100m strides。平安夜，早點收工。','心率 133–147 bpm');
-a(2026,12,25,'swim','游泳 或 家庭日彈性｜40min','聖誕節。有空就 1500m 技術游，沒空全休完全 OK——Base 第一週彈性最大。','技術 / 彈性');
-a(2026,12,26,'lb','長騎 Z2｜2h','【執行】Z2 有氧（135–160W），重新習慣 2h 坐墊時間。\n【補給】開始演練每 45min 一次的節奏。','135–160W｜HR 135–152');
-a(2026,12,27,'long','長跑 Z2｜10k','【執行】心率 133–147。馬後長跑從 10k 重新起步，平滑進程。','心率 133–147 bpm');
-a(2026,12,28,'swst','🏊游＋💪肌力','Base 第二週。\n【游泳】技術游 30min。\n【肌力】加強期。'+PREHAB,'游：輕鬆｜肌力：加強期');
-a(2026,12,29,'bq','騎質量 SST｜75min','【執行】熱身＋3×10min @ 190–203W（休 5min）＋緩和。','190–203W SST');
-a(2026,12,30,'swim','游泳 CSS 間歇｜50min','【執行】1800m：主組 8×100m @ CSS（休 15–20s）＋技術收尾。','CSS 配速');
-a(2026,12,31,'z2','輕跑 Z2｜8k（跨年）','【執行】Z2 8k。跨年夜想守歲就把課移到早上，睡眠 > 課表。','心率 133–147 bpm');
+a(2026,12,14,"str", "恢復肌力｜15分", "走路、上下樓都舒服才做。側躺抬腿、雙腿臀橋各 2×10，動作慢而穩。足部復健依原處方，睡眠不足就休息。", "RPE 2，明天走路要輕鬆", false);
+a(2026,12,15,"bike", "平路試腿｜45分", "先輕轉 10 分，坐姿騎 25 分，放鬆 10 分。最近若沒有騎，先做 30 分。全程小齒比，記錄膝外側與隔晨反應。", "RPE 2–3，可完整說話", false);
+a(2026,12,16,"swim", "重拾水感｜30分", "目標 1,000m。200m 熱身＋6×50m 練吐氣和抓水＋4×100m 輕鬆游＋100m 放鬆。每趟休 15–25 秒，到時間就收。", "RPE 2–3，肩背放鬆", false);
+a(2026,12,17,"rec", "新竹馬後第一次試跑｜4–5K", "先快走 5 分，走路、下樓和推蹬皆舒服才起跑。平路先跑 2K，再決定是否繼續。記錄右拇趾、足弓和膝外側在跑中、跑後及隔晨的反應。", "RPE 2–3，能聊天，步態改變即停", true);
+a(2026,12,18,"swim", "輕鬆技術游｜35分", "目標 1,200m。200m 熱身＋8×50m 單趟專注一個動作＋5×100m 放鬆巡航＋100m 收操。肩背疲勞改 20 分。若 12/16 才首次回到泳池，今天先維持同樣距離。", "RPE 2–3，休 15–20 秒", false);
+a(2026,12,19,"z2", "第二次輕跑｜5–8K", "12/17 及隔晨都正常才跑。先跑 5–6K，步態自然、出力穩定才延至 8K。維持能說完整句子的速度。", "RPE 2–3，約 5:45–6:15/km 或更慢", false);
+a(2026,12,20,"bike", "輕鬆有氧騎｜60分", "昨天跑後至今都舒服才騎。10 分輕轉、40 分平路有氧、10 分放鬆。若腿還沉就休。結束後確認本週兩次跑的隔日反應。", "RPE 2–3，順踩", false);
+a(2026,12,21,"str", "髖與後鏈｜20分", "側抬腿、臀橋、徒手髖鉸鏈各 2×10。上週若推蹬或下樓仍有痛，先暫停跑步進階並評估。", "RPE 2–3，保留 3 次以上餘力", false);
+a(2026,12,22,"z2", "輕鬆跑｜6K", "先慢跑 1K，中間 4K 以完整對話強度前進，最後 1K 放鬆。若 12/19 只穩定跑到 5K，今天就守 5K。", "RPE 3，平路", false);
+a(2026,12,23,"swim", "技術游與分段配速｜40分", "200m 熱身＋6×50m 抓水＋6×100m 均速＋200m 放鬆，共 1,300m。每趟休 20 秒，記錄六趟時間和體感。CSS 測驗移到 2/17，先把泳姿游穩。", "RPE 3–4，最後一趟仍能維持動作", false);
+a(2026,12,24,"z2", "有氧跑與節奏提醒｜6K", "先跑 3K，恢復穩才穿插 3×2 分鐘約 5:10–5:15/km，組間慢跑 2 分，剩下輕鬆跑到總量。腳感普通就全程輕鬆。", "輕鬆 RPE 3，短段最多 4", false);
+a(2026,12,25,"swim", "家庭日彈性游｜25分", "有空才游。200m 熱身＋6×100m 輕鬆＋100m 放鬆，共 900m。睡眠不足或家庭有安排就整天休息。", "選配，RPE 2", false);
+a(2026,12,26,"long", "連續跑與補給演練｜10–12K", "上週能舒服跑 8K，且本週兩次跑和隔晨均穩，才跑 10K。10K 仍從容才延至 12K。若上週只到 5–6K，今天先守 7–8K。\n用比賽早餐和熟悉的膠，從第 20 分鐘起試每 25–30 分鐘配水一次。記總經過時間、腸胃、後段推蹬和隔日反應。", "RPE 3，無快收", true);
+a(2026,12,27,"bike", "恢復檢查與輕轉｜60分", "起床先確認腳底第一步、下樓與推蹬。都正常才輕鬆騎，否則休。確認能否連續跑 10K 且隔天無反應，再決定 12/29 是否練馬拉松配速。", "RPE 2，可縮至 30 分", true);
+a(2026,12,28,"swst", "技術游與輕肌力｜30＋15分", "游 1,000m，200m 熱身＋6×100m 技術巡航＋200m 放鬆。另做側抬腿與雙腿臀橋各 2×10。週末有殘餘痠痛就只游或休息。", "RPE 2，避免肌肉痠痛", false);
+a(2026,12,29,"mp", "渣打配速驗證｜9K", "12/26–27 過關才執行。熱身 2K，接 5K 持續跑 5:10–5:13/km，再慢跑 2K。前段壓住，記第 1K 和第 5K 的體感、呼吸與推蹬。\n若需要咬牙、動作變形或心率與體感同步異常升高，提前改輕鬆跑。未通過前次檢查就只輕鬆跑 5–6K。", "主段 RPE 4，最多 5，能說短句", true);
+a(2026,12,30,"bike", "輕鬆轉腿｜45分", "10 分熱身，25 分坐姿輕轉，10 分收操。昨晚沒睡好或足膝有反應就休。", "RPE 2–3", false);
+a(2026,12,31,"z2", "跨年輕跑｜5–6K", "平路連續輕跑，前 10 分更慢。今天以能順暢聊天、隔天雙腿輕鬆為準。若有疲勞，縮到 20 分鐘或休息。", "RPE 2–3", false);
 
 const months = [
   {year:2026,month:8,name:'2026/8月：恢復 → 環島 → 跑量提早堆（v2）',
@@ -346,9 +359,9 @@ const months = [
   {year:2026,month:11,name:'2026/11月：半馬後恢復 → 耐受評估 → 減量',
    sub:'11/21實際28.08k後減量｜11/26短MP 3k｜11/28輕鬆8–10k｜sub3:30目標',
    note:'11/24前的日期保留歷史原計畫，不代表實際完成。依11/21實際28.08k長跑調整：11/24輕鬆4–6k、11/26總7k含3k MP、11/28輕鬆8–10k／最多60min；本週約19–23k，非必須跑滿，疲勞或足部反應就刪減。不再加長跑、Tempo或測驗；騎游只作選配恢復，不疊課。'},
-  {year:2026,month:12,name:'2026/12月：新竹馬 → 恢復 → 過渡',
-   sub:"12/6新竹馬｜sub3:30目標｜12/7–20恢復過渡｜12/22起三鐵主表",
-   note:"11/24修訂：目標sub3:30，首5k約5:02、其後約4:57/km（含補給）；30k檢查狀態，35k後僅條件式微加速，不靠最後硬追。12/1總5k內含3×2min MP，12/3短鬆跑，其餘賽週休息優先。天氣或足部不允許就放下時間目標；不用未驗證腕式心率硬守。賽後每日安排為上限而非必須，未恢復就延期；12/22起僅在恢復穩定時進入三鐵課表。"}
+  {year:2026,month:12,name:"2026 年 12 月｜新竹馬後恢復與渣打備賽",
+   sub:"12/17 試跑 · 12/26 連續跑 · 12/29 馬拉松配速",
+   note:"12/14 起三週跑量依序約 9–13K、22–24K、26–29K，第三週含 1/2。若需要縮量就照當日說明做。12/22 起接三鐵主表，重疊日期只做一份。"}
 ];
 
 const DOW_LABELS = ['一','二','三','四','五','六','日'];
@@ -360,7 +373,7 @@ function buildMonth(cfg){
   const firstCol = (firstDow + 6) % 7;
   const daysInMonth = new Date(year,month,0).getDate();
 
-  let html = `<div class="month-block">
+  let html = `<div class="month-block" id="month-${month}">
     <div class="month-header">
       <div class="month-title">${name}</div>
       <div class="month-sub">${sub}</div>
@@ -385,15 +398,16 @@ function buildMonth(cfg){
     const ev = S[key];
     if(ev){
       const t = T[ev.type]||T.rest;
-      let dist='';
-      const m2 = ev.title.match(/[0-9]+\.?[0-9]*(?:km|k|h|min)/);
-      if(m2) dist=m2[0];
-      html += `<div class="cal-day" style="background:${t.bg}" onclick="showModal(${year},${month},${day})">`;
-      html += `<div class="day-num" style="color:${t.color}">${day}</div>`;
+      const revised = year > 2026 || (month === 12 && day >= 14);
+      const dist = revised
+        ? ev.title.split('｜')[1]
+        : ev.title.match(/[0-9]+\.?[0-9]*(?:km|k|h|min)/)?.[0];
+      html += `<button type="button" class="cal-day" style="background:${t.bg}" aria-label="${month} 月 ${day} 日 ${ev.title}" onclick="showModal(${year},${month},${day})">`;
+      html += `<span class="day-num" style="color:${t.color}">${day}</span>`;
       if(ev.star) html += `<span class="star">⭐</span>`;
       html += `<span class="day-badge" style="background:${t.bg};color:${t.color}">${t.label}</span>`;
-      if(dist) html += `<div class="day-dist" style="color:${t.color}">${dist}</div>`;
-      html += `</div>`;
+      if(dist) html += `<span class="day-dist" style="color:${t.color}">${dist}</span>`;
+      html += `</button>`;
     } else {
       html += `<div class="cal-day empty"><div class="day-num">${day}</div></div>`;
     }
@@ -423,6 +437,7 @@ function showModal(y,m,d){
   document.getElementById('modalDetail').textContent = ev.detail;
   document.getElementById('modalHR').textContent = '強度／配速：' + ev.hr;
   document.getElementById('modalOverlay').classList.add('open');
+  document.querySelector('.modal').scrollTop = 0;
 }
 function closeModal(e){
   if(!e || e.target === document.getElementById('modalOverlay'))
